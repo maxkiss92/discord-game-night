@@ -1,0 +1,29 @@
+name: Monday Board Game Club Poll
+
+on:
+  schedule:
+    # Monday at 23:17 UTC (3:17 PM PST / 4:17 PM PDT); :17 avoids top-of-hour queue congestion
+    - cron: "17 23 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  post-monday-poll:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Post native Discord poll
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_POLL_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+          POLL_TIMEZONE: "America/Los_Angeles"
+        run: python scripts/post_poll.py

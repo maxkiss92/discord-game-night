@@ -3,7 +3,7 @@ name: Monday Board Game Club Poll
 on:
   schedule:
     # Every Monday at 3:17 PM Los Angeles time (handles PST/PDT automatically)
-    - cron: "40 23 * * 1"
+    - cron: "10 15 * * 1"
       timezone: "America/Los_Angeles"
   workflow_dispatch:
 
